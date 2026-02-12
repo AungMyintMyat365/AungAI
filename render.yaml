@@ -1,0 +1,46 @@
+services:
+  - type: worker
+    name: aungai-telegram-worker
+    env: docker
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    plan: starter
+    healthCheckPath: ""
+    envVars:
+      - key: APP_ENV
+        value: prod
+      - key: SAFE_MODE
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: QUIET_HTTP_LOGS
+        value: "true"
+      - key: DEFAULT_MODEL
+        value: openai
+      - key: OLLAMA_HOST
+        value: http://localhost:11434
+      - key: OLLAMA_MODEL
+        value: llama3.1:8b
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: CLAUDE_MODEL
+        value: claude-3-5-sonnet-latest
+      - key: GOOGLE_CLIENT_SECRETS_FILE
+        value: config/google_client_secret.json
+      - key: GOOGLE_OAUTH_SCOPES
+        value: https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/documents
+      - key: GOOGLE_TOKEN_FILE
+        value: .secrets/google_token.enc
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+
